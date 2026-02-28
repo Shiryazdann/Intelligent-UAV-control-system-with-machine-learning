@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Интеллектуальная система управления БПЛА</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Tensorflow LSTM -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0"></script>
+</head>
+
+<body>
+
+<div id="menu">
+    <button onclick="showModule('uav')">Модуль 1: БПЛА</button>
+    <button onclick="showModule('ndvi')">Модуль 2: NDVI</button>
+    <button onclick="showModule('gis')">Модуль 3: ГИС</button>
+    <button onclick="showModule('ai')">Модуль 4: Нейросети</button>
+</div>
+
+<!-- ====================== МОДУЛЬ 1 ====================== -->
+<div id="uav" class="module">
+    <h2>Управление БПЛА (EKF + LSTM)</h2>
+    <div id="map"></div>
+    <button id="startBtn">Запуск дрона</button>
+
+    <h3>График ошибки EKF/LSTM</h3>
+    <canvas id="errorChart"></canvas>
+</div>
+
+<!-- ====================== МОДУЛЬ 2 ====================== -->
+<div id="ndvi" class="module">
+    <h2>Мониторинг NDVI</h2>
+    <input type="file" id="ndviInput">
+    <canvas id="ndviCanvas"></canvas>
+</div>
+
+<!-- ====================== МОДУЛЬ 3 ====================== -->
+<div id="gis" class="module">
+    <h2>ГИС (Бурулдай)</h2>
+    <div id="gisMap"></div>
+</div>
+
+<!-- ====================== МОДУЛЬ 4 ====================== -->
+<div id="ai" class="module">
+    <h2>Нейросеть LSTM — прогноз траектории</h2>
+    <button id="trainLSTM">Обучить модель</button>
+    <pre id="aiLog"></pre>
+</div>
+
+<script src="app.js"></script>
+<script src="modules/ekf.js"></script>
+<script src="modules/lstm.js"></script>
+<script src="modules/ndvi.js"></script>
+<script src="modules/gis.js"></script>
+
+</body>
+</html>
+
